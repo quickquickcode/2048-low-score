@@ -2,9 +2,10 @@ CXX ?= c++
 CXXFLAGS ?= -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pthread
 WORKERS ?= 4
 LIMIT ?= 48
+H ?= 74
 
-.PHONY: all test bound verify fit export
-all: build/train build/solve build/distill build/independent
+.PHONY: all test bound verify fit export interval verify-interval diagram
+all: build/train build/solve build/distill build/independent build/interval
 
 build:
 	mkdir -p build
@@ -35,10 +36,20 @@ export:
 	python3 build.py
 	cp build/player.wasm models/player.wasm
 
-test: build/solve build/independent
+test: build/solve build/independent build/interval
+	python3 tests/interval.py test 8 $(WORKERS)
 	node tests/test.cjs
 	$(MAKE) verify LIMIT=24
 	grep -q '62464161288 / 1572864000' build/bound.txt
 
 build/paired: tests/paired.cpp src/player.cpp src/dense.hpp src/model.hpp src/canonical.hpp models/policy.bin | build
 	$(CXX) $(CXXFLAGS) -DPOLICY_SIZE=$$(( $$(wc -c < models/policy.bin) / 8 )) $< -o $@
+
+interval: build/interval
+	python3 tests/interval.py compute $(H) $(WORKERS)
+
+verify-interval: build/interval build/independent
+	python3 tests/interval.py verify $(H) $(WORKERS)
+
+diagram:
+	python3 docs/draw.py

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 530" width="1320" height="530">
+<title>Width of the score interval versus tile sum cutoff, logarithmic vertical scale</title>
+<rect x="0" y="0" width="1320" height="530" rx="20" fill="#fffaf1"/>
+<text x="42" y="60" font-family="Helvetica,Arial,sans-serif" font-size="37" fill="#0b263d" font-weight="700" text-anchor="start">How the bounds converge</text>
+<text x="1275" y="56" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="20" fill="#46627a" font-weight="600" text-anchor="end">SCORE GAP   /   LOG SCALE</text>
+<text x="150" y="151.0" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#46627a" font-weight="500" text-anchor="end">1,000,000</text>
+<rect x="172" y="143.0" width="1088" height="2" rx="0" fill="#d3dcd9"/>
+<text x="150" y="215.0" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#46627a" font-weight="500" text-anchor="end">10,000</text>
+<rect x="172" y="207.0" width="1088" height="2" rx="0" fill="#d3dcd9"/>
+<text x="150" y="279.0" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#46627a" font-weight="500" text-anchor="end">100</text>
+<rect x="172" y="271.0" width="1088" height="2" rx="0" fill="#d3dcd9"/>
+<text x="150" y="343.0" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#46627a" font-weight="500" text-anchor="end">1</text>
+<rect x="172" y="335.0" width="1088" height="2" rx="0" fill="#d3dcd9"/>
+<text x="150" y="407.0" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#46627a" font-weight="500" text-anchor="end">0.01</text>
+<path d="M172 400.0 H1260" stroke="#c95513" stroke-dasharray="8 7" stroke-width="2"/>
+<text x="190" y="390.0" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#ad470c" font-weight="700" text-anchor="start">Target   &lt; 0.01</text>
+<polyline points="182.0,124.07 420.79,124.11 599.88,145.49 778.97,220.65 958.06,324.31 1167.0,425.57" stroke="#067677" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="182.0" y="105.07" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="middle">4.19M</text>
+<text x="182.0" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">16</text>
+<circle cx="182.0" cy="124.07" r="8" fill="#fffaf1" stroke="#067677" stroke-width="4"/>
+<text x="420.79" y="105.11" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="middle">4.18M</text>
+<text x="420.79" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">48</text>
+<circle cx="420.79" cy="124.11" r="8" fill="#fffaf1" stroke="#067677" stroke-width="4"/>
+<text x="599.88" y="126.49000000000001" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="middle">898.2k</text>
+<text x="599.88" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">72</text>
+<circle cx="599.88" cy="145.49" r="8" fill="#fffaf1" stroke="#067677" stroke-width="4"/>
+<text x="778.97" y="201.65" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="middle">4,025</text>
+<text x="778.97" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">96</text>
+<circle cx="778.97" cy="220.65" r="8" fill="#fffaf1" stroke="#067677" stroke-width="4"/>
+<text x="958.06" y="305.31" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="middle">2.319</text>
+<text x="958.06" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">120</text>
+<circle cx="958.06" cy="324.31" r="8" fill="#fffaf1" stroke="#067677" stroke-width="4"/>
+<text x="1144.0" y="433.57" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#0b263d" font-weight="700" text-anchor="end">0.001588</text>
+<text x="1167.0" y="468" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="600" text-anchor="middle">148</text>
+<circle cx="1167.0" cy="425.57" r="12" fill="#ff9b44" stroke="#0b263d" stroke-width="4"/>
+<text x="665" y="506" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#46627a" font-weight="600" text-anchor="middle">Tile sum cutoff   (2H)</text>
+</svg>

@@ -1,0 +1,7 @@
+# Cover artwork
+
+[hero.png](hero.png) was generated with the built-in ImageGen tool. The cover is illustrative. The technical diagram is generated separately by [draw.py](draw.py).
+
+## Prompt
+
+Create an ultra-wide 3:1 horizontal hero banner for the GitHub repository of a mathematical puzzle solver, edge-to-edge editorial screen print. A very dark midnight ink blue background with fine tactile paper grain. On the LEFT half big beautifully typeset cream extra-bold slightly condensed Swiss grotesk text in exactly two left aligned lines: first line “2048” and second line “LOW SCORE”. Make 2048 very large, then LOW SCORE a little smaller to fit, snug line spacing, clean and crisply legible. No other title, subtitle, labels or branding. On the RIGHT half a finely crafted isometric geometric illustration of a nearly packed square 4 by 4 tray of low chunky ivory, tangerine orange, pale sky blue and teal square tiles with rounded bevels and ink blue edge shadows. Simple small ink blue numerals 2, 4 and occasionally 8 embossed on their top faces. One orange 2 tile floats a little above its empty slot. Elegant fine dotted perspective construction lines and tiny orbit dots fading into the ink around the tray. Design with precise optical balance and generous outer margins, a playful modernist science book cover. Keep the words and tray centered vertically inside a wide cinematic strip. No badges, gradients, UI, photography, unrelated icons, frames or watermarks.

@@ -12,7 +12,7 @@
 #include <vector>
 
 namespace {
-constexpr unsigned STRIDE=1024, UNIT=65536;
+constexpr unsigned STRIDE=1280, UNIT=65536;
 constexpr Board CELLS=0x1111111111111111ULL;
 struct Row {
     unsigned short id[2];
@@ -28,7 +28,7 @@ struct Half {
 };
 unsigned pairId[STRIDE*STRIDE];
 std::vector<Half> halves;
-int first[65], limit;
+int first[82], limit;
 std::vector<unsigned> v;
 
 int mass(Board u) {
@@ -46,7 +46,7 @@ unsigned reverseRow(unsigned r) {
 // A valid afterstate has rows aligned on the side of the last slide.
 // For up/down, first transpose. For right/down, reverse each row. Finally
 // identify reflected boards by sorting the outside-in pair of half-boards.
-size_t initIndex(int cutoff) {
+size_t initIndex(int cutoff,bool layersOnly=false) {
     initLines();
     limit=cutoff;
     std::vector<unsigned> rows;
@@ -81,6 +81,7 @@ size_t initIndex(int cutoff) {
     for(unsigned i=0;i<n;i++) {
         auto& a=halves[i];
         pairId[a.code]=i;
+        if(layersOnly) continue;
         a.base=count;
         count+=std::min(i+1,unsigned(first[limit-a.mass+1]));
     }

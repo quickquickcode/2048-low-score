@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 640" width="1320" height="640">
+<title>Indexing a 2048 afterstate and reading two later layers</title>
+<rect x="0" y="0" width="1320" height="640" rx="20" fill="#fffaf1"/>
+<text x="42" y="59" font-family="Helvetica,Arial,sans-serif" font-size="37" fill="#0b263d" font-weight="700" text-anchor="start">From a slide to a table lookup</text>
+<text x="1275" y="56" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="20" fill="#46627a" font-weight="600" text-anchor="end">AFTERSTATE   /   4 × 4</text>
+<rect x="42" y="89" width="1235" height="2" rx="0" fill="#d3dcd9"/>
+<text x="42" y="132" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#0b263d" font-weight="700" text-anchor="start">01   Aligned board</text>
+<text x="420" y="132" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#0b263d" font-weight="700" text-anchor="start">02   Half-board IDs</text>
+<text x="855" y="132" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#0b263d" font-weight="700" text-anchor="start">03   Layer index</text>
+<rect x="42" y="153" width="53" height="53" rx="8" fill="#ff9b44"/>
+<text x="68.5" y="189" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">2</text>
+<rect x="101" y="153" width="53" height="53" rx="8" fill="#a9daef"/>
+<text x="127.5" y="189" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">4</text>
+<rect x="160" y="153" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<rect x="219" y="153" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<text x="291" y="187" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#46627a" font-weight="600" text-anchor="start">A</text>
+<rect x="42" y="212" width="53" height="53" rx="8" fill="#24b2af"/>
+<text x="68.5" y="248" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">8</text>
+<rect x="101" y="212" width="53" height="53" rx="8" fill="#ff9b44"/>
+<text x="127.5" y="248" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">2</text>
+<rect x="160" y="212" width="53" height="53" rx="8" fill="#a9daef"/>
+<text x="186.5" y="248" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">4</text>
+<rect x="219" y="212" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<text x="291" y="246" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#46627a" font-weight="600" text-anchor="start">B</text>
+<rect x="42" y="271" width="53" height="53" rx="8" fill="#ff9b44"/>
+<text x="68.5" y="307" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">2</text>
+<rect x="101" y="271" width="53" height="53" rx="8" fill="#a9daef"/>
+<text x="127.5" y="307" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">4</text>
+<rect x="160" y="271" width="53" height="53" rx="8" fill="#ff9b44"/>
+<text x="186.5" y="307" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">2</text>
+<rect x="219" y="271" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<text x="291" y="305" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#46627a" font-weight="600" text-anchor="start">C</text>
+<rect x="42" y="330" width="53" height="53" rx="8" fill="#a9daef"/>
+<text x="68.5" y="366" font-family="Helvetica,Arial,sans-serif" font-size="28" fill="#0b263d" font-weight="700" text-anchor="middle">4</text>
+<rect x="101" y="330" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<rect x="160" y="330" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<rect x="219" y="330" width="53" height="53" rx="8" fill="#e6ebe7"/>
+<text x="291" y="364" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="22" fill="#46627a" font-weight="600" text-anchor="start">D</text>
+<path d="M328 270 H386" stroke="#46627a" stroke-width="3" fill="none"/>
+<path d="M392 270 l-12 -7 v14 Z" fill="#46627a"/>
+<rect x="420" y="153" width="337" height="107" rx="12" fill="#ffe4c9"/>
+<text x="440" y="191" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="25" fill="#0b263d" font-weight="700" text-anchor="start">A + B</text>
+<text x="732" y="191" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="23" fill="#0b263d" font-weight="600" text-anchor="end">ID 357</text>
+<text x="440" y="233" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="23" fill="#46627a" font-weight="500" text-anchor="start">0x0021   0x0213</text>
+<rect x="420" y="276" width="337" height="107" rx="12" fill="#d8eff8"/>
+<text x="440" y="314" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="25" fill="#0b263d" font-weight="700" text-anchor="start">D + C</text>
+<text x="732" y="314" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="23" fill="#0b263d" font-weight="600" text-anchor="end">ID 56</text>
+<text x="440" y="356" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="23" fill="#46627a" font-weight="500" text-anchor="start">0x0002   0x0121</text>
+<path d="M775 270 H824" stroke="#46627a" stroke-width="3" fill="none"/>
+<path d="M830 270 l-12 -7 v14 Z" fill="#46627a"/>
+<text x="855" y="190" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="26" fill="#0b263d" font-weight="600" text-anchor="start">m = 32 / 2 = 16</text>
+<text x="855" y="238" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="25" fill="#46627a" font-weight="500" text-anchor="start">offset[357] + 56</text>
+<text x="855" y="283" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="25" fill="#46627a" font-weight="500" text-anchor="start">= 9499 + 56</text>
+<rect x="855" y="311" width="422" height="72" rx="12" fill="#0b263d"/>
+<text x="875" y="358" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="26" fill="#fffaf1" font-weight="700" text-anchor="start">slot 9,555  /  24,921</text>
+<rect x="42" y="416" width="1235" height="184" rx="16" fill="#0b263d"/>
+<text x="69" y="460" font-family="Helvetica,Arial,sans-serif" font-size="27" fill="#fffaf1" font-weight="700" text-anchor="start">Three rolling layers</text>
+<text x="69" y="506" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#a9daef" font-weight="500" text-anchor="start">Read two future layers.</text>
+<text x="69" y="545" font-family="Helvetica,Arial,sans-serif" font-size="21" fill="#a9daef" font-weight="500" text-anchor="start">Write the current one.</text>
+<rect x="420" y="444" width="259" height="128" rx="12" fill="#ff9b44"/>
+<text x="442" y="478" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#0b263d" font-weight="700" text-anchor="start">WRITE</text>
+<text x="442" y="518" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="27" fill="#0b263d" font-weight="700" text-anchor="start">m = 16</text>
+<text x="442" y="551" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="500" text-anchor="start">ring[1]</text>
+<rect x="704" y="444" width="259" height="128" rx="12" fill="#a9daef"/>
+<text x="726" y="478" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#0b263d" font-weight="700" text-anchor="start">READ  ·  +2</text>
+<text x="726" y="518" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="27" fill="#0b263d" font-weight="700" text-anchor="start">m = 17</text>
+<text x="726" y="551" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="500" text-anchor="start">ring[2]</text>
+<rect x="988" y="444" width="259" height="128" rx="12" fill="#24b2af"/>
+<text x="1010" y="478" font-family="Helvetica,Arial,sans-serif" font-size="20" fill="#0b263d" font-weight="700" text-anchor="start">READ  ·  +4</text>
+<text x="1010" y="518" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="27" fill="#0b263d" font-weight="700" text-anchor="start">m = 18</text>
+<text x="1010" y="551" font-family="DejaVu Sans Mono,Menlo,monospace" font-size="21" fill="#0b263d" font-weight="500" text-anchor="start">ring[0]</text>
+</svg>
