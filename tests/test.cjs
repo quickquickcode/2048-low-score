@@ -1,0 +1,20 @@
+"use strict";
+const assert = require("node:assert/strict");
+const {createPlayer,loadEngine}=require("../index.cjs");
+const {play,slide}=require("../bench.cjs");
+const e=loadEngine(), move=createPlayer();
+
+assert.equal(move([2,4,2,4, 4,2,4,2, 2,4,2,4, 4,2,4,2]),-1);
+assert.throws(()=>move([2,4,8]));
+assert.throws(()=>move(Array(16).fill(3)));
+assert.throws(()=>move(Array(16).fill(32768)));
+assert.equal(slide([1,1,1,1,...Array(12).fill(0)],3).gain,8);
+assert.equal(slide([1,1,2,0,...Array(12).fill(0)],3).gain,4);
+const g=play(e,73239465,"new");
+assert.deepEqual([g.moves,g.tile,g.score],[15,4,4]);
+const old=play(e,49000031,"old");
+assert.deepEqual([old.moves,old.tile,old.score],[19,4,20]);
+let total=0;
+for(let seed=49000000;seed<49002048;seed++) total+=play(e,seed,"new").score;
+assert.equal(total,158952);
+console.log("Terminal, legality, 4-point replay, old model, and 2,048 new games passed.");

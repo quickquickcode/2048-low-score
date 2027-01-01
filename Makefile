@@ -1,0 +1,44 @@
+CXX ?= c++
+CXXFLAGS ?= -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -pthread
+WORKERS ?= 4
+LIMIT ?= 48
+
+.PHONY: all test bound verify fit export
+all: build/train build/solve build/distill build/independent
+
+build:
+	mkdir -p build
+
+build/%: src/%.cpp src/model.hpp src/dense.hpp src/canonical.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/independent: tests/independent.cpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+bound: build/solve
+	./build/solve $(LIMIT) $(WORKERS)
+
+verify: build/solve build/independent
+	./build/solve $(LIMIT) $(WORKERS) > build/bound.log
+	./build/independent $(LIMIT) $(WORKERS) > build/independent.log
+	tail -2 build/bound.log > build/bound.txt
+	tail -2 build/independent.log > build/independent.txt
+	diff -u build/bound.txt build/independent.txt
+	cat build/bound.txt
+
+fit: build/train build/solve build/distill
+	./build/train 4000000 build/td.bin
+	./build/solve 48 $(WORKERS) build/td.bin build/dense.bin
+	./build/distill 48 build/dense.bin 1.25e-8 build/policy.bin
+
+export:
+	python3 build.py
+	cp build/player.wasm models/player.wasm
+
+test: build/solve build/independent
+	node tests/test.cjs
+	$(MAKE) verify LIMIT=24
+	grep -q '62464161288 / 1572864000' build/bound.txt
+
+build/paired: tests/paired.cpp src/player.cpp src/dense.hpp src/model.hpp src/canonical.hpp models/policy.bin | build
+	$(CXX) $(CXXFLAGS) -DPOLICY_SIZE=$$(( $$(wc -c < models/policy.bin) / 8 )) $< -o $@

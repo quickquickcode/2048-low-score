@@ -1,0 +1,4 @@
+*.bin binary
+*.wasm binary
+*.gz binary
+*.csv text eol=lf
