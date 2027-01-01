@@ -1,0 +1,33 @@
+python3 formal/check.py
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Tiles.lean
+Checking Moves.lean
+Checking Spawn.lean
+Checking Holes.lean
+Checking Round.lean
+Checking Bellman.lean
+Checking Storage.lean
+Checking Opening.lean
+Checking Policy.lean
+Checking Frontier.lean
+Checking Prices.lean
+Checking Check.lean
+'Low.safe_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.merge_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.moves_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.legal_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.next_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.word_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.avg_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.optimal_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.all_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.opening_weight' does not depend on any axioms
+'Low.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Low.integer_checks' does not depend on any axioms
+'Low.covered' does not depend on any axioms
+'Low.lower_replay' does not depend on any axioms
+'Low.upper_replay' does not depend on any axioms
+'Low.result_from_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel checks passed. The H=74 numerical conclusion still requires Agree prices.

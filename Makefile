@@ -53,3 +53,14 @@ verify-interval: build/interval build/independent
 
 diagram:
 	python3 docs/draw.py
+
+.PHONY: formal formal-data
+formal:
+	python3 formal/check.py
+
+# Expensive reproducibility test, separate from checking the Lean proof.
+formal-data: build/interval
+	./build/interval 74 $(WORKERS) lower --opening > build/export-lower.log
+	./build/interval 74 $(WORKERS) upper --opening > build/export-upper.log
+	python3 formal/export.py build/export-lower.log build/export-upper.log build/Prices.lean
+	diff -u formal/Prices.lean build/Prices.lean

@@ -2,6 +2,8 @@
 // Build the row/half dictionaries independently of the dense V2 value table.
 #include "dense.hpp"
 #include <cstring>
+#include "canonical.hpp"
+#include <map>
 
 namespace {
 using U = uint64_t;
@@ -79,8 +81,30 @@ inline uint32_t chance(Board u,int m) {
     }
     return pack<upper>(sum/den);
 }
+// Export continuations for every legal first move in the actual board
+// orientation. The Lean specification independently chooses legal moves,
+// computes their rewards and optimizes over those continuations.
 template<bool upper>
-void run(int workers) {
+void dumpOpening() {
+    std::map<Board,U> table;
+    for(int i=0;i<16;i++) for(int j=0;j<i;j++)
+        for(Board a=1;a<=2;a++) for(Board b=1;b<=2;b++) {
+            Board u=(a<<(4*i))|(b<<(4*j));
+            Options opts(u);
+            for(int d=0;d<4;d++) if(opts.after[d]!=u) {
+                Board board=opts.after[d], x=canonical(board,d);
+                unsigned p=pairId[rowId[uint16_t(x)]*STRIDE+rowId[uint16_t(x>>16)]];
+                unsigned q=pairId[rowId[x>>48]*STRIDE+rowId[uint16_t(x>>32)]];
+                U cost=unpack<upper>(ring[(a+b)%3].get(p,q));
+                if(!table.emplace(board,cost).second && table.at(board)!=cost)
+                    throw std::logic_error("inconsistent continuation");
+            }
+        }
+    for(auto [board,cost]:table)
+        printf("after %016llx %llu\n",(unsigned long long)board,(unsigned long long)cost);
+}
+template<bool upper>
+void run(int workers,bool dump) {
     auto start=std::chrono::steady_clock::now();
     auto &edge=ring[limit%3];
     edge.prepare(limit);
@@ -109,6 +133,7 @@ void run(int workers) {
         printf("m=%d slots=%zu elapsed=%.3f\n",m,n,sec);
         fflush(stdout);
     }
+    if(dump) dumpOpening<upper>();
     U sum=0;
     for(int i=0;i<16;i++) for(int j=0;j<16;j++) if(i!=j)
         for(Board a=1;a<=2;a++) for(Board b=1;b<=2;b++)
@@ -118,11 +143,12 @@ void run(int workers) {
 }
 }
 int main(int argc,char**argv) {
-    if(argc!=4) {fprintf(stderr,"usage: interval H WORKERS lower|upper\n"); return 1;}
+    if(argc!=4 && !(argc==5 && !strcmp(argv[4],"--opening"))) {
+        fprintf(stderr,"usage: interval H WORKERS lower|upper [--opening]\n"); return 1;}
     int h=atoi(argv[1]),workers=atoi(argv[2]);
     if(h<8 || h>80 || workers<1 || workers>32) return 2;
     initIndex(h,true);
-    if(!strcmp(argv[3],"lower")) run<false>(workers);
-    else if(!strcmp(argv[3],"upper")) run<true>(workers);
+    if(!strcmp(argv[3],"lower")) run<false>(workers,argc==5);
+    else if(!strcmp(argv[3],"upper")) run<true>(workers,argc==5);
     else return 3;
 }

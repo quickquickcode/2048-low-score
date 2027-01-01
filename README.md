@@ -22,6 +22,8 @@
 
 The optimal expected final score under standard 4×4 rules lies in **[77.630395128, 77.631982987]**. The proof uses integer dynamic programming. The bundled player and its benchmark are separate experiments.
 
+**[Lean 4 形式化验证](formal/README.md)** 已检查棋盘规则、最优性、截断与舍入定理，并从 136 个首步后局面的估值重新计算两个整数分子。完整数值结论仍依赖这些估值的正确性，详见[尚待证明的前提](formal/Frontier.lean)。
+
 ## 复算数学区间
 
 每次合并都保持棋盘数字总和不变，随机补块才会让它增加 2 或 4。按总和从大到小递推，玩家选代价最低的合法方向，补块时遍历所有空格和两种数字。当总和超过 148 时，用 0 代替余下得分可以得到下界，用可证明的余分上限 4,194,304 代替它可以得到上界。
